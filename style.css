@@ -1,0 +1,192 @@
+:root{--ink:#30283a;--pink:#f5a9c8;--yellow:#ffe69a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;overflow-x:hidden;color:var(--ink);font-family:"DM Sans",sans-serif}
+body.loading{overflow:hidden}
+button,a{font:inherit}
+button{cursor:pointer}
+.loader{position:fixed;inset:0;z-index:1000;display:grid;place-content:center;text-align:center;transition:opacity .55s,visibility .55s}
+.loader.done{opacity:0;visibility:hidden}
+.loader-character{font-size:4rem;animation:loaderPop 1s ease-in-out infinite alternate}
+.loader p{font-family:"Fredoka";font-weight:600;letter-spacing:.06em}
+@keyframes loaderPop{to{transform:rotate(8deg) translateY(-10px)}}
+.top-nav{position:fixed;z-index:100;top:18px;left:50%;width:min(1080px,calc(100% - 32px));height:62px;transform:translateX(-50%);display:flex;align-items:center;gap:16px;padding:8px 10px 8px 12px;border:1px solid;border-radius:999px;backdrop-filter:blur(18px);box-shadow:0 10px 30px rgba(20,10,40,.25)}
+.brand{display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand span{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;font:700 13px "Fredoka"}
+.brand b{font:600 16px "Fredoka"}
+.nav-menu{margin-left:auto;display:flex;align-items:center;gap:4px;overflow:hidden}
+.nav-menu a{color:var(--ink);text-decoration:none;font-size:12px;font-weight:700;padding:8px 9px;border-radius:999px}
+.nav-menu a:hover{background:var(--pink-soft)}
+.nav-toggle{display:none;margin-left:auto;width:42px;height:42px;border:0;border-radius:50%}
+.nav-toggle span{display:block;width:18px;height:2px;margin:5px auto;background:var(--ink)}
+.hero{min-height:100vh;position:relative;overflow:hidden;display:grid;grid-template-columns:54% 46%;align-items:center;padding:100px max(6vw,28px) 50px}
+.hero-copy{position:relative;z-index:3;max-width:720px}
+.eyebrow{margin:0 0 16px;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+h1,h2{margin:0;font-family:"Fredoka",sans-serif}
+h1{font-size:clamp(58px,7.2vw,112px);line-height:.85;letter-spacing:-.055em}
+h1 span{display:inline-block;font-size:.61em;letter-spacing:-.04em}
+h1 em,h2 em{font-style:normal}
+.hero-subtitle{max-width:560px;margin:24px 0;font:600 clamp(16px,2vw,21px) "Fredoka"}
+.explore-button{height:58px;border:0;border-radius:999px;padding:0 11px 0 25px;display:inline-flex;align-items:center;gap:24px;font-weight:800;transition:transform .25s}
+.explore-button b{width:38px;height:38px;display:grid;place-items:center;border-radius:50%}
+.explore-button:hover{transform:translateY(-4px)}
+.hero-counter{margin-top:18px;font-size:12px;font-weight:800;letter-spacing:.12em}
+.hero-orbit{height:650px;position:relative;z-index:2}
+.orbit-card{position:absolute;width:210px;border:8px solid white;border-radius:26px;background:white;overflow:hidden;box-shadow:var(--shadow);animation:floatPoster 5s ease-in-out infinite}
+.orbit-card img{display:block;width:100%;aspect-ratio:3/4.2;object-fit:cover}
+.orbit-card:nth-child(1){left:15%;top:8%;transform:rotate(-8deg);animation-delay:-1s}
+.orbit-card:nth-child(2){right:2%;top:24%;width:180px;transform:rotate(7deg);animation-delay:-3s}
+.orbit-card:nth-child(3){left:0;bottom:4%;width:170px;transform:rotate(5deg);animation-delay:-2s}
+@keyframes floatPoster{50%{translate:0 -18px}}
+.sky-decor .cloud{position:absolute;width:120px;height:34px;border-radius:40px}
+.cloud:before,.cloud:after{content:"";position:absolute;border-radius:50%;background:inherit}
+.cloud:before{width:55px;height:55px;left:18px;bottom:0}
+.cloud:after{width:68px;height:68px;right:10px;bottom:-2px}
+.cloud-one{left:-25px;top:22%}
+.cloud-two{right:-35px;bottom:15%}
+.star,.heart{position:absolute;color:var(--pink);animation:twinkle 3s ease-in-out infinite alternate}
+.star{font-size:28px}.heart{font-size:22px}
+.s1{left:52%;top:15%}.s2{left:7%;bottom:18%}.s3{right:8%;top:12%}
+.h1{left:48%;top:37%}.h2{right:42%;bottom:10%}.h3{left:3%;top:12%}
+@keyframes twinkle{to{transform:scale(1.35) rotate(12deg);opacity:.55}}
+.scroll-cue{position:absolute;left:50%;bottom:18px;display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+.scroll-cue span{width:1px;height:35px;background:var(--ink)}
+.collection{padding:110px max(4vw,24px) 140px}
+.collection-heading{max-width:700px;margin:0 auto 60px;text-align:center}
+.collection-heading h2{font-size:clamp(42px,6vw,78px);line-height:.95;letter-spacing:-.04em}
+.explored-count{display:inline-block;margin-top:12px;padding:9px 15px;border-radius:999px;font-size:12px;font-weight:800}
+.movie-grid{max-width:1380px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.movie-card{position:relative;min-height:720px;overflow:hidden;border-radius:36px;box-shadow:var(--shadow);opacity:0}
+.movie-card.visible{opacity:1}
+.card-number{position:absolute;z-index:3;top:18px;left:20px;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;backdrop-filter:blur(8px);font:700 13px "Fredoka"}
+.movie-card:nth-child(3n+2){margin-top:45px}
+.poster-wrap{height:440px;margin:14px;position:relative;overflow:hidden;border-radius:28px}
+.poster-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.movie-card:hover .poster-wrap img{transform:scale(1.025)}
+.poster-shine{position:absolute;inset:-100% 30% 100% -50%;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55),transparent 65%);transform:rotate(18deg);transition:.8s}
+.movie-card:hover .poster-shine{inset:-20% -40% 20% -40%}
+.card-content{padding:8px 24px 24px}
+.card-content h3{margin:0 0 6px;font:700 29px "Fredoka"}
+.movie-theme{display:flex;align-items:center;gap:7px;margin-bottom:14px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.movie-theme i{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.dialogue-button{width:100%;min-height:70px;text-align:left;border:0;border-radius:18px;padding:13px 15px;display:flex;align-items:center;gap:10px}
+.dialogue-button:before{content:"✦";color:var(--accent);font-size:18px}
+.dialogue-tamil{display:block;font:600 16px "Noto Sans Tamil";line-height:1.45}
+.dialogue-english{display:block;margin-top:3px;font-size:11px}
+.card-actions{display:flex;gap:8px;margin-top:12px}
+.reaction-button,.replay-button{border:0;border-radius:999px;height:42px;font-size:12px;font-weight:800}
+.reaction-button{flex:1}
+.replay-button{width:42px;font-size:18px}
+.reaction-stage{height:58px;position:relative;display:flex;align-items:center;justify-content:center;margin-top:4px}
+.chibi-reaction{font-size:38px;transform-origin:bottom center}
+.chibi-reaction.active{animation:reaction .9s cubic-bezier(.2,.8,.2,1)}
+.decor{position:absolute;right:18px;bottom:17px;font-size:22px;animation:decorFloat 3s ease-in-out infinite}
+@keyframes reaction{0%{transform:translateY(16px) scale(.7) rotate(-8deg);opacity:0}35%{transform:translateY(-8px) scale(1.15) rotate(5deg);opacity:1}65%{transform:translateY(2px) scale(.95) rotate(-3deg)}100%{transform:none}}
+@keyframes decorFloat{50%{transform:translateY(-8px) rotate(8deg)}}
+.sparkle-pop{position:absolute;pointer-events:none;color:var(--accent);animation:sparkPop .8s forwards;font-size:18px}
+@keyframes sparkPop{to{transform:translate(var(--x),var(--y)) rotate(100deg) scale(.2);opacity:0}}
+.speech-bubble{position:absolute;z-index:8;left:18px;right:18px;top:68px;padding:14px 16px;border-radius:18px;background:#fff;font:600 15px "Noto Sans Tamil";opacity:0;transform:translateY(8px) scale(.95);transition:.25s}
+.speech-bubble.show{opacity:1;transform:none}
+.back-to-top{position:fixed;z-index:90;right:22px;bottom:22px;width:48px;height:48px;border:0;border-radius:50%;opacity:0;pointer-events:none;transition:.3s}
+.back-to-top.show{opacity:1;pointer-events:auto}
+footer{min-height:380px;display:grid;place-content:center;text-align:center}
+footer p{margin-bottom:5px;letter-spacing:.16em;text-transform:uppercase;font-size:11px}
+footer h2{font-size:clamp(50px,8vw,100px)}
+.footer-star{color:var(--yellow);font-size:35px}
+.cursor-dot,.cursor-ring{position:fixed;z-index:9999;left:0;top:0;pointer-events:none;border-radius:50%;opacity:0}
+.cursor-dot{width:6px;height:6px;background:var(--ink)}
+.cursor-ring{width:30px;height:30px;border:1px solid var(--pink)}
+@media(max-width:1100px){.nav-menu{max-width:600px;overflow-x:auto}.movie-grid{grid-template-columns:repeat(2,1fr)}.hero-orbit{height:560px}.orbit-card{width:180px}}
+@media(max-width:760px){.brand b{display:none}.nav-toggle{display:block}.nav-menu{position:absolute;left:0;right:0;top:66px;display:none;max-height:70vh;overflow:auto;padding:10px;border-radius:24px}.nav-menu.open{display:grid;grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr;padding:105px 20px 40px;text-align:center}.hero-orbit{height:250px}.orbit-card{width:125px!important}.orbit-card:nth-child(3),.scroll-cue,.cursor-dot,.cursor-ring{display:none}.collection{padding:85px 14px 90px}.movie-grid{grid-template-columns:1fr}.movie-card:nth-child(3n+2){margin-top:0}.poster-wrap{height:400px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+/* Twilight candy theme: load after styles.css */
+:root{--ink:#fff3fa;--night:#2b2447;--plum:#3d2f5c;--pink:#ff9ecb;--mint:#8fe6cf;--butter:#ffd98a;--sky:#9cc9ff;--pink-soft:#55406f;--shadow:0 24px 55px rgba(15,8,35,.4)}
+body{background:linear-gradient(130deg,#2b2447,#4a2f62,#27466b,#5a3158,#2b2447);background-size:400% 400%;animation:aurora 24s ease infinite}
+@keyframes aurora{50%{background-position:100% 100%}}
+.loader{background:var(--night)}
+.top-nav,.explored-count{background:rgba(61,47,92,.8);border-color:rgba(255,255,255,.16)}
+.brand span,.explore-button,.reaction-button,.back-to-top{background:linear-gradient(120deg,var(--pink),var(--butter));color:var(--night)}
+.explore-button b{background:var(--night);color:#fff}
+.nav-menu a:hover{color:var(--butter)}
+.nav-toggle{background:var(--plum)}
+.hero{background:radial-gradient(circle at 75% 35%,rgba(255,158,203,.3),transparent 32%),radial-gradient(circle at 10% 85%,rgba(143,230,207,.22),transparent 35%)}
+h1 em,.collection-heading h2 em{background:linear-gradient(90deg,var(--pink),var(--butter),var(--mint),var(--pink));background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 6s linear infinite}
+@keyframes shimmer{to{background-position:300% 0}}
+.hero-subtitle,.hero-counter,.collection-heading>p:not(.eyebrow),.movie-theme,.dialogue-english{color:#d6c9ea}
+.eyebrow{color:var(--mint)}
+.sky-decor .cloud{background:rgba(203,188,255,.2);animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{to{translate:90px 0}}
+.collection{background:transparent}
+.movie-card{background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 32%,#3d2f5c),#322852);border:2px solid color-mix(in srgb,var(--accent) 45%,transparent);transform:translateY(80px) scale(.88) rotate(-3deg);transition:opacity .7s,transform .8s cubic-bezier(.2,1.4,.4,1),translate .35s,box-shadow .35s}
+.movie-card:nth-child(even){transform:translateY(80px) scale(.88) rotate(3deg)}
+.movie-card.visible{transform:none}
+.movie-card.visible:hover{translate:0 -10px;box-shadow:0 30px 70px color-mix(in srgb,var(--accent) 35%,transparent)}
+.movie-card.spot{animation:spot 1.4s ease}
+@keyframes spot{30%,70%{outline:5px solid var(--butter);outline-offset:4px}}
+.poster-wrap{background:var(--plum);transition:transform .2s ease-out}
+.card-number,.dialogue-button,.replay-button{background:rgba(255,255,255,.12);color:#fff}
+.speech-bubble{color:#2b2447}
+footer{background:rgba(25,18,45,.55)}
+
+
+/* Keep the decorations behind the hero instead of taking a grid column */
+.sky-decor{position:absolute;inset:0;pointer-events:none}
+.nav-menu{overflow-x:auto;scrollbar-width:none}
+
+/* Signature and alternating movie rows */
+.signature{position:fixed;top:16px;right:18px;z-index:100;padding:10px 18px;border-radius:99px;background:rgba(61,47,92,.9);border:1px solid var(--pink);color:#fff;font:600 17px "Fredoka",sans-serif}
+.movie-grid{max-width:1000px;display:flex;flex-direction:column;gap:90px;overflow-x:clip;padding:12px 0}
+.movie-row{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.poster{width:100%;max-width:420px;justify-self:center;padding:10px;border:0;border-radius:30px;background:#fff;box-shadow:0 24px 55px rgba(15,8,35,.45),0 0 0 4px var(--accent);transition:opacity .7s,transform .8s cubic-bezier(.2,1.3,.4,1),scale .3s,rotate .3s}
+.poster img{display:block;width:100%;height:auto;border-radius:22px}
+.poster:hover{scale:1.03;rotate:-1.5deg}
+.quote{position:relative;padding:32px;border-radius:30px;background:color-mix(in srgb,var(--accent) 30%,#3d2f5c);color:#fff;transition:opacity .7s .15s,transform .8s .15s}
+.quote:before{content:"";position:absolute;top:50%;right:100%;translate:0 -50%;border:16px solid transparent;border-right-color:color-mix(in srgb,var(--accent) 30%,#3d2f5c)}
+.quote h3{margin:0 0 16px;font:700 30px "Fredoka",sans-serif}
+.quote .dialogue-tamil{margin:0;font-size:21px}
+.quote .dialogue-english{font-size:14px}
+.movie-row:nth-child(even) .poster{order:2}
+.movie-row:nth-child(even) .quote:before{right:auto;left:100%;border-right-color:transparent;border-left-color:color-mix(in srgb,var(--accent) 30%,#3d2f5c)}
+.movie-row .poster,.movie-row:nth-child(even) .talk{opacity:0;transform:translateX(-70px)}
+.movie-row .talk,.movie-row:nth-child(even) .poster{opacity:0;transform:translateX(70px)}
+.movie-row.visible .poster,.movie-row.visible .talk{opacity:1;transform:none}
+@media(max-width:760px){.movie-grid{gap:64px}.movie-row{grid-template-columns:1fr;gap:20px}.movie-row:nth-child(even) .poster{order:0}.movie-row .quote:before{display:none}.signature{font-size:14px;top:10px;right:10px}}
+
+/* Talking character beside each dialogue */
+.talk{display:flex;flex-direction:column;align-items:center;gap:22px;transition:opacity .7s .15s,transform .8s .15s}
+.quote{width:100%}
+.quote.lit{box-shadow:0 0 0 4px var(--accent)}
+
+
+/* Quiz */
+.play{margin-top:18px;border:0;border-radius:99px;padding:12px 24px;font-weight:800;background:linear-gradient(120deg,var(--pink),#ffd98a);color:#2b2447}
+.points{display:inline-block;margin-left:14px;font-weight:800;color:#ffd98a}
+.quiz{width:min(520px,calc(100% - 28px));max-height:90vh;padding:30px;border:3px solid var(--accent);border-radius:30px;background:#332853;color:#fff;text-align:center;cursor:auto}
+.quiz[open]{animation:pop .35s cubic-bezier(.2,1.4,.4,1)}
+.quiz::backdrop{background:rgba(20,12,40,.75);backdrop-filter:blur(6px)}
+.quiz h3{margin:0 34px 6px;font:700 24px "Fredoka",sans-serif}
+.quiz p{font-size:18px;font-weight:700}
+.quiz .result{margin:20px 0 0;font:700 64px "Fredoka",sans-serif;color:#ffd98a}
+.options{display:grid;gap:10px}
+.options button,.next,.close{border:2px solid rgba(255,255,255,.2);border-radius:18px;padding:12px 16px;background:rgba(255,255,255,.1);color:#fff}
+.options button:not(:disabled):hover{border-color:var(--accent)}
+.options .right{background:#8fe6cf;color:#1e3b34}
+.options .wrong{background:#ff8fa8;color:#43121e}
+.next{margin-top:16px;font-weight:800}
+.close{position:absolute;top:14px;right:14px;padding:6px 12px}
+@keyframes pop{from{scale:.8;opacity:0}}
+
+/* Movie-night wallpaper */
+body::before,body::after{content:"";position:fixed;inset:-260px 0 0;z-index:-1;pointer-events:none}
+body::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' fill='none' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath stroke='%23ff9ecb' d='M40 48c-10-14-30-2-18 12l18 16 18-16c12-14-8-26-18-12z'/%3E%3Cpath stroke='%23ffd98a' d='M170 30l5 13 14 1-11 9 4 14-12-8-12 8 4-14-11-9 14-1z'/%3E%3Cg stroke='%238fe6cf'%3E%3Ccircle cx='200' cy='150' r='22'/%3E%3Ccircle cx='200' cy='139' r='5'/%3E%3Ccircle cx='190' cy='156' r='5'/%3E%3Ccircle cx='210' cy='156' r='5'/%3E%3C/g%3E%3Cpath stroke='%239cc9ff' d='M50 170h60v10a8 8 0 000 16v10H50v-10a8 8 0 000-16zM92 172v32'/%3E%3Cpath stroke='%23cbbcff' d='M128 100v-24l18-5v23'/%3E%3Ccircle stroke='%23cbbcff' cx='123' cy='101' r='5'/%3E%3Ccircle stroke='%23cbbcff' cx='141' cy='95' r='5'/%3E%3C/svg%3E");opacity:.16;animation:wallpaper 40s linear infinite}
+body::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' fill='none' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='20' cy='120' r='2'/%3E%3Ccircle cx='110' cy='30' r='1.5'/%3E%3Ccircle cx='230' cy='80' r='2.5'/%3E%3Ccircle cx='150' cy='220' r='1.5'/%3E%3Ccircle cx='90' cy='140' r='1'/%3E%3C/g%3E%3C/svg%3E");animation:sparkle 3s ease-in-out infinite alternate}
+@keyframes wallpaper{to{translate:0 260px}}
+@keyframes sparkle{from{opacity:.15}to{opacity:.7}}
+/* English first, Tamil second */
+.quote .dialogue-english{margin:0;font:600 20px/1.45 "Fredoka",sans-serif;color:#fff}
+.quote .dialogue-tamil{margin:12px 0 0;font:500 15px/1.6 "Noto Sans Tamil",sans-serif;color:#d6c9ea}
+
+/* Share and footer link */
+.player{width:100%;margin-bottom:12px;padding:13px 16px;border:2px solid var(--accent);border-radius:18px;background:#fff;color:#2b2447;font:inherit;text-align:center}
+.status{display:block;margin-top:12px;overflow-wrap:anywhere}
+.made-by{justify-self:center;margin-bottom:28px;color:var(--pink);font-weight:800;text-underline-offset:4px}
